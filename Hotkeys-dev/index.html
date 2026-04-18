@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotKeys.dev — Every shortcut, one place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       HOME VIEW
+  ═══════════════════════════════════ -->
+  <div id="view-home" class="view active">
+    <div class="home-wrap">
+      <div class="home-logo">
+        <div class="logo-mark"><span>HK</span></div>
+        <span class="logo-text">HotKeys.dev</span>
+      </div>
+
+      <h1 class="home-tagline">Every shortcut.<br>One place.</h1>
+      <p class="home-sub">Search any app, platform, or tool to find its hotkeys instantly.</p>
+
+      <div class="home-search-wrap">
+        <span class="home-search-icon">⌕</span>
+        <input
+          id="home-search"
+          type="text"
+          placeholder="Search for an app or platform..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="browse-btn" id="browse-btn">Browse</button>
+        <div class="home-dropdown" id="home-dropdown"></div>
+      </div>
+    </div>
+
+    <footer class="home-footer">
+      <span>Built for keyboard lovers.</span>
+      <span class="footer-dot">·</span>
+      <span>Open source</span>
+      <span class="footer-dot">·</span>
+      <span>No account needed</span>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       BROWSE VIEW (full-screen category grid)
+  ═══════════════════════════════════ -->
+  <div id="view-browse" class="view">
+    <div class="browse-nav">
+      <div class="logo-mark small" id="browse-home-logo"><span>HK</span></div>
+      <span class="logo-text" id="browse-home-text">HotKeys.dev</span>
+      <button class="browse-close-btn" id="browse-close-btn">✕ Close</button>
+    </div>
+    <div class="browse-body" id="browse-body">
+      <!-- category cards injected by JS -->
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       APP VIEW (sidebar + hotkeys)
+  ═══════════════════════════════════ -->
+  <div id="view-app" class="view">
+    <nav class="app-nav">
+      <div class="logo-mark small" id="app-home-logo"><span>HK</span></div>
+      <span class="logo-text app-logo-text" id="app-home-text">HotKeys.dev</span>
+      <button class="back-btn" id="app-back-btn" style="display:none;">← Back</button>
+    </nav>
+
+    <div class="app-body">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <!-- injected by JS -->
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="app-main" id="app-main">
+        <div class="app-main-header">
+          <div>
+            <h2 class="app-title" id="app-title"></h2>
+            <p class="app-desc" id="app-desc"></p>
+          </div>
+        </div>
+
+        <div class="inner-search-wrap">
+          <span class="inner-s-icon">⌕</span>
+          <input
+            id="inner-search"
+            type="text"
+            placeholder="Search hotkeys in this section..."
+            autocomplete="off"
+            oninput="onInnerSearch(this.value)"
+          />
+        </div>
+
+        <div id="hotkey-sections">
+          <!-- sections injected by JS -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
